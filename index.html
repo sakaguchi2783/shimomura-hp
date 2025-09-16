@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下村あなご｜ご自宅で“一口”試食便（メール・FAX・電話で注文）</title>
+<meta name="description" content="明石市・藤江『下村あなご』のご自宅試食便。メール・FAX・電話でご注文、クール便でお届け。まずは“一口”をお試しください。">
+<meta name="format-detection" content="telephone=no">
+<style>
+/* ============ Theme ============ */
+:root{
+  --deep:#0f3d2e;        /* 深緑ベース */
+  --deep-2:#0b2f25;      /* さらに深い緑 */
+  --mint:#b3f2dc;        /* アクセント */
+  --line:rgba(255,255,255,.16);
+  --fg:#f6fff9;
+  --muted:rgba(255,255,255,.75);
+  --shadow:0 10px 28px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--fg); background:var(--deep);
+  font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+/* 背景装飾 */
+.bg-grad{position:fixed; inset:-20vmax; z-index:-3;
+  background:
+    radial-gradient(60vmax 60vmax at 20% 20%, #155a45 0%, transparent 60%),
+    radial-gradient(60vmax 60vmax at 80% 30%, #124638 0%, transparent 60%),
+    radial-gradient(60vmax 60vmax at 50% 80%, #0d2f25 0%, transparent 60%);
+  filter:saturate(110%);
+}
+.eels{position:fixed; inset:0; z-index:-2; pointer-events:none}
+.eel{position:absolute; opacity:.75; filter:blur(.2px) drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.eel-a{top:8vh; left:-10vw; width:60vw; animation:swim 22s linear infinite}
+.eel-b{bottom:6vh; right:-12vw; width:55vw; transform:scaleX(-1); animation:swim 28s linear infinite reverse}
+@keyframes swim{0%{transform:translateX(0)}50%{transform:translateX(12vw)}100%{transform:translateX(0)}}
+
+/* Header */
+.header{position:sticky; top:0; z-index:20; backdrop-filter:saturate(120%) blur(10px);
+  background:linear-gradient(to bottom, rgba(0,0,0,.28), rgba(0,0,0,.06)); border-bottom:1px solid var(--line)}
+.header .wrap{display:flex; align-items:center; gap:.8rem; padding:.8rem 1rem}
+.brand{display:flex; align-items:center; gap:.6rem; text-decoration:none; color:#fff}
+.brand-mark{display:grid; place-items:center; width:34px; height:34px; border-radius:50%;
+  background:#133f31; border:1px solid rgba(255,255,255,.25)}
+.brand-name{font-weight:800}
+.brand-loc{opacity:.75; font-weight:700; font-size:.92rem}
+.nav{margin-left:auto; display:flex; gap:.6rem; align-items:center}
+.nav a{color:#eafff5; text-decoration:none; padding:.5rem .7rem; border-radius:10px}
+.nav a:hover{background:rgba(255,255,255,.06)}
+
+/* Buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.9rem 1.1rem;
+  border-radius:14px; border:1px solid transparent; font-weight:800; cursor:pointer; text-decoration:none; color:#fff;
+  box-shadow:0 6px 18px rgba(0,0,0,.25); transition:transform .15s ease, filter .15s ease}
+.btn:hover{transform:translateY(-1px); filter:brightness(1.05)}
+.btn-primary{background:linear-gradient(180deg, #1a6b54, #125341); border-color:#1c7057}
+.btn-outline{background:transparent; border-color:#2a8e70; color:#d9fff3}
+.btn-ghost{background:transparent; border-color:transparent; color:#eafff9}
+.link{background:none; border:none; color:#c5ffe7; text-decoration:underline; cursor:pointer; padding:0; font-weight:700}
+
+/* Hero */
+.hero{min-height:76svh; display:grid; place-items:center; padding:6rem 1rem 4rem; text-align:center}
+.hero .inner{max-width:980px; margin:0 auto}
+.badge{display:inline-block; padding:.35rem .7rem; border-radius:999px; background:rgba(154,255,212,.15); border:1px solid rgba(154,255,212,.45); font-weight:800}
+.h1{margin:.9rem 0 0; font-size:clamp(2.2rem,8vw,6.6rem); font-weight:900; letter-spacing:.02em; line-height:1}
+.h1 .accent{background:linear-gradient(90deg, #caffde, #a7ffda, #f2fff9); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 10px 35px rgba(154,255,212,.25)}
+.tag{margin:1rem auto 1.4rem; font-size:clamp(1rem,3.2vw,1.5rem); opacity:.95}
+.cta{display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem; margin:1.2rem 0 1.6rem}
+.note{opacity:.75}
+
+/* Sections */
+.section{padding:4.5rem 1rem}
+.wrap{max-width:1100px; margin:0 auto}
+.h2{font-size:clamp(1.6rem,4vw,2.4rem); margin:0 0 1rem; font-weight:900}
+.lead{opacity:.95; font-size:1.08rem}
+
+/* Cards / grids */
+.cards{display:grid; gap:1rem}
+.cards.cols-3{grid-template-columns:repeat(3,1fr)}
+.cards.cols-2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid var(--line);
+  border-radius:18px; padding:1.2rem; box-shadow:var(--shadow); transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
+.card:hover{transform:translateY(-2px); border-color:rgba(154,255,212,.5); box-shadow:0 14px 32px rgba(0,0,0,.35)}
+.card .icn{font-size:1.6rem}
+
+/* How it works */
+.steps{list-style:none; padding:0; margin:0; display:grid; gap:.7rem}
+.steps li{display:flex; gap:.7rem; align-items:flex-start}
+.steps li span{display:inline-grid; place-items:center; min-width:28px; height:28px; border-radius:8px; background:#1c6e55; font-weight:800}
+
+/* Order form */
+.form{display:grid; gap:.9rem}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:.8rem}
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:.8rem}
+label{display:grid; gap:.35rem; font-weight:800}
+input, select, textarea{
+  width:100%; padding:.85rem .9rem; border-radius:12px; border:1px solid rgba(255,255,255,.24); background:rgba(0,0,0,.14);
+  color:#fff; outline:none
+}
+input:focus, select:focus, textarea:focus{border-color:#a7ffda; box-shadow:0 0 0 4px rgba(154,255,212,.15)}
+.help{font-size:.92rem; color:var(--muted)}
+.choices{display:flex; flex-wrap:wrap; gap:.5rem}
+.choice{display:flex; gap:.45rem; align-items:center; background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:12px; padding:.5rem .7rem}
+
+/* Access / contacts */
+.contacts{display:grid; grid-template-columns:1.2fr .8fr; gap:1rem}
+.infoList{display:grid; gap:.7rem}
+.info{display:grid; grid-template-columns:40px 1fr; gap:.8rem; align-items:flex-start; background:rgba(255,255,255,.04); border:1px solid var(--line);
+  border-radius:16px; padding:1rem}
+.info .mini{opacity:.75; font-size:.9rem}
+.telbig{font-size:clamp(1.4rem,4vw,2rem); font-weight:900}
+
+/* Footer */
+.footer{padding:2.2rem 1rem; border-top:1px solid var(--line); background:linear-gradient(to top, rgba(0,0,0,.25), transparent)}
+small{opacity:.85}
+
+/* Reveal */
+.reveal{opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1; transform:none}
+
+/* Responsive */
+@media (max-width: 960px){
+  .nav{display:none}
+  .cards.cols-3{grid-template-columns:1fr}
+  .cards.cols-2{grid-template-columns:1fr}
+  .contacts{grid-template-columns:1fr}
+  .row2,.row3{grid-template-columns:1fr}
+}
+
+/* ======== FAX注文書（印刷） ======== */
+#fax-sheet{position:fixed; inset:0; background:#fff; color:#111; padding:18mm 14mm; overflow:auto; display:none}
+#fax-sheet.show{display:block}
+#fax-sheet *{box-sizing:border-box}
+.fx-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
+.fx-title{font-size:22px; font-weight:900}
+.fx-shop{font-size:12px}
+.fx-box{border:2px solid #111; padding:10px; margin-top:14px}
+.fx-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.fx-row{display:grid; grid-template-columns:120px 1fr; gap:8px; align-items:center}
+.fx-table{width:100%; border-collapse:collapse; margin-top:8px}
+.fx-table th,.fx-table td{border:1px solid #111; padding:6px 8px; font-size:12px; vertical-align:top}
+.fx-note{font-size:11px; margin-top:8px}
+.fx-btns{position:fixed; right:16px; bottom:16px; display:flex; gap:8px}
+.fx-btns .btn{color:#fff; background:#0f3d2e; border:1px solid #0b2f25; box-shadow:none}
+
+/* 印刷時はFAX注文書のみ */
+@media print{
+  body *{visibility:hidden !important}
+  #fax-sheet, #fax-sheet *{visibility:visible !important; display:block !important; color:#111 !important}
+  #fax-sheet{position:static; inset:auto; padding:0}
+  @page{size:A4; margin:14mm}
+}
+</style>
+</head>
+<body>
+<div class="bg-grad"></div>
+<div class="eels" aria-hidden="true">
+  <svg class="eel eel-a" viewBox="0 0 300 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 40c40-30 80 30 120 0s80-20 120 0" stroke="rgba(255,255,255,.2)" stroke-width="6" stroke-linecap="round"/><circle cx="270" cy="40" r="4" fill="rgba(255,255,255,.35)"/></svg>
+  <svg class="eel eel-b" viewBox="0 0 300 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 40c50 25 80-25 130 0s70 25 120 0" stroke="rgba(255,255,255,.18)" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="40" r="4" fill="rgba(255,255,255,.3)"/></svg>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <span class="brand-mark">あ</span>
+      <span class="brand-name">下村あなご</span>
+      <span class="brand-loc">（明石市・藤江）</span>
+    </a>
+    <nav class="nav">
+      <a href="#about">試食便とは</a>
+      <a href="#how">流れ</a>
+      <a href="#order">注文方法</a>
+      <a href="#contact">連絡先</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="inner">
+      <div class="badge">ご自宅で“一口”</div>
+      <h1 class="h1">試食用あなごを<span class="accent">配送</span>でお届け</h1>
+      <p class="tag">入口は <strong>メール</strong>・<strong>FAX</strong>・<strong>電話</strong>。<br>まずは味を知ってください。気に入っていただけたらご来店・ご注文を。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#order">今すぐ注文方法を見る</a>
+        <button class="btn btn-ghost" id="shareBtn" type="button">このページを共有</button>
+      </div>
+      <div class="note">※ クール便で発送。内容・数量・送料はページ下部のご案内をご確認ください。</div>
+    </div>
+  </section>
+
+  <!-- 試食便とは -->
+  <section id="about" class="section">
+    <div class="wrap">
+      <h2 class="h2">“試食便”とは</h2>
+      <p class="lead">下村こだわりの炭焼きあなごを、まずは“ひとくち”試せる小さなセットをクール便でお届けします。</p>
+      <div class="cards cols-3 reveal">
+        <div class="card">
+          <div class="icn">🍽</div>
+          <h3>まずは味見</h3>
+          <p>タレ・塩・薬味の違いを一度に。ご家庭で落ち着いて味の確認ができます。</p>
+        </div>
+        <div class="card">
+          <div class="icn">🔥</div>
+          <h3>炭焼きの香り</h3>
+          <p>ふっくら蒸し上げ後に香ばしく。旨みを逃がさない下村の火入れ。</p>
+        </div>
+        <div class="card">
+          <div class="icn">📦</div>
+          <h3>クール便でお届け</h3>
+          <p>簡単な温め方ガイド付き。到着当日〜翌日が食べごろ。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流れ -->
+  <section id="how" class="section">
+    <div class="wrap">
+      <h2 class="h2">お届けまでの流れ</h2>
+      <div class="cards cols-2">
+        <div class="card reveal">
+          <h3>ステップ</h3>
+          <ol class="steps">
+            <li><span>1</span> メール・FAX・電話のいずれかで注文</li>
+            <li><span>2</span> 内容確認（当日〜翌営業日、スタッフより連絡）</li>
+            <li><span>3</span> 仕込み後、クール便で出荷</li>
+            <li><span>4</span> 到着 → ガイド通りに温めて“一口”</li>
+          </ol>
+          <p class="help">※ 出荷日・時間帯指定は在庫状況によりご相談させていただきます。</p>
+        </div>
+        <div class="card reveal">
+          <h3>セット内容（例）</h3>
+          <ul class="steps" id="setList"></ul>
+          <p class="help" id="priceLine"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 注文方法 -->
+  <section id="order" class="section">
+    <div class="wrap">
+      <h2 class="h2">注文方法（入口は3つ）</h2>
+
+      <div class="cards cols-3">
+        <!-- メール注文 -->
+        <div class="card reveal">
+          <div class="icn">✉️</div>
+          <h3>メールで注文</h3>
+          <p class="help">下のフォームに入力して「メール作成」。メールアプリが開きます。</p>
+
+          <form id="orderForm" class="form" autocomplete="on">
+            <div class="row2">
+              <label>お名前<input name="name" autocomplete="name" required placeholder="例）山田 太郎"></label>
+              <label>ふりがな<input name="kana" placeholder="例）やまだ たろう"></label>
+            </div>
+            <div class="row3">
+              <label>郵便番号<input name="zip" inputmode="numeric" pattern="[0-9\-]*" placeholder="例）673-0000"></label>
+              <label>電話番号<input name="tel" inputmode="tel" placeholder="例）090-XXXX-XXXX"></label>
+              <label>メール<input name="email" type="email" placeholder="例）taro@example.com"></label>
+            </div>
+            <label>住所<input name="addr" autocomplete="street-address" required placeholder="例）兵庫県明石市藤江1-2-3 ○○マンション101"></label>
+            <div class="row2">
+              <label>数量<select name="qty"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+              <label>到着希望日<input name="date" type="date"></label>
+            </div>
+            <div>
+              <div style="font-weight:800;margin-bottom:.35rem">味の希望（複数可）</div>
+              <div class="choices" id="tasteChoices"></div>
+            </div>
+            <label>備考・アレルギー等<textarea name="note" rows="3" placeholder="小骨・山椒の有無、到着希望時間帯など"></textarea></label>
+
+            <div class="cta">
+              <button type="button" class="btn btn-primary" id="emailBtn">メール作成</button>
+              <button type="button" class="btn btn-outline" id="faxBtn">FAX注文書を印刷</button>
+              <a class="btn btn-ghost" id="callBtn">電話で注文</a>
+            </div>
+            <p class="help">※ メール送信後、在庫と出荷日時をスタッフが確認し折り返しご連絡します。</p>
+          </form>
+        </div>
+
+        <!-- FAX注文 -->
+        <div class="card reveal">
+          <div class="icn">🖨️</div>
+          <h3>FAXで注文</h3>
+          <p>番号：<strong id="faxNumText"></strong>
+            <button class="link" id="copyFax" type="button">コピー</button></p>
+          <p class="help">「FAX注文書を印刷」からA4用紙1枚で出力できます。手書きでご記入の上ご送信ください。</p>
+          <div class="cta">
+            <button class="btn btn-outline" id="printFax">FAX注文書を印刷</button>
+          </div>
+        </div>
+
+        <!-- 電話注文 -->
+        <div class="card reveal">
+          <div class="icn">📞</div>
+          <h3>電話で注文</h3>
+          <p class="telbig"><a id="telLink" href="#" style="color:#fff;text-decoration:none"></a></p>
+          <p class="help" id="hoursLine"></p>
+          <div class="cta">
+            <a class="btn btn-primary" id="telBtn">今すぐ電話する</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-top:1rem">
+        <h3>料金・送料（目安）</h3>
+        <ul class="steps" id="feeList"></ul>
+        <p class="help">※ 実費はサイズ・地域・繁忙期で変動するため、確定金額は折り返しご案内します。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 連絡先 -->
+  <section id="contact" class="section">
+    <div class="wrap">
+      <h2 class="h2">店舗情報・連絡先</h2>
+      <div class="contacts">
+        <div class="infoList">
+          <div class="info">
+            <div>🏪</div>
+            <div><strong id="shopLine"></strong><div class="mini" id="addrLine"></div></div>
+          </div>
+          <div class="info">
+            <div>✉️</div>
+            <div><strong id="mailLine"></strong><div class="mini">メールでのご注文・お問い合わせ</div></div>
+          </div>
+          <div class="info">
+            <div>📠</div>
+            <div><strong id="faxLine"></strong><div class="mini">FAX注文書をご送信ください</div></div>
+          </div>
+          <div class="info">
+            <div>📞</div>
+            <div><strong id="phoneLine"></strong><div class="mini" id="hoursLine2"></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>ご案内</h3>
+          <ul class="steps">
+            <li>・保存方法・温め方ガイドを同梱します。</li>
+            <li>・到着後は当日〜翌日を目安にお召し上がりください。</li>
+            <li>・原材料：あなご（国産）/ たれ（醤油・砂糖 等）/ 山椒 ほか</li>
+          </ul>
+          <p class="help">アレルギー表示等の詳細は、同梱の原材料表示シールをご確認ください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <small>© <span id="year"></span> <span id="shopName"></span></small>
+  </div>
+</footer>
+
+<!-- ====== FAX注文書（印刷用レイヤー） ====== -->
+<section id="fax-sheet" aria-hidden="true">
+  <div class="fx-head">
+    <div>
+      <div class="fx-title">FAX注文書（試食用あなご配送）</div>
+      <div class="fx-shop">
+        宛先：<span id="fx_shop"></span><br>
+        FAX：<span id="fx_fax"></span>　TEL：<span id="fx_tel"></span>　E-mail：<span id="fx_mail"></span>
+      </div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:12px">送信日：<span id="fx_date"></span></div>
+    </div>
+  </div>
+
+  <div class="fx-box fx-grid" style="margin-top:12px">
+    <div>
+      <div class="fx-row"><div>お名前</div><div id="fx_name">　　　　　　　　　　　　　</div></div>
+      <div class="fx-row"><div>ふりがな</div><div id="fx_kana">　　　　　　　　　　　　　</div></div>
+      <div class="fx-row"><div>電話</div><div id="fx_user_tel">　　　　　　　　　　　　　</div></div>
+      <div class="fx-row"><div>メール</div><div id="fx_user_mail">　　　　　　　　　　　　　</div></div>
+    </div>
+    <div>
+      <div class="fx-row"><div>郵便番号</div><div id="fx_zip">　　　　　　　　　　　　　</div></div>
+      <div class="fx-row"><div>住所</div><div id="fx_addr">　　　　　　　　　　　　　</div></div>
+      <div class="fx-row"><div>到着希望日</div><div id="fx_date_req">　　　　　　　　　　　　　</div></div>
+      <div class="fx-row"><div>数量</div><div id="fx_qty">　　　　　　　　　　　　　</div></div>
+    </div>
+  </div>
+
+  <table class="fx-table">
+    <tr><th style="width:140px">味の希望</th><td id="fx_tastes">　</td></tr>
+    <tr><th>備考・アレルギー等</th><td id="fx_note" style="height:48px">　</td></tr>
+  </table>
+
+  <div class="fx-note">※ 在庫・出荷可能日を確認後、店舗より折り返しご連絡いたします。送料・お支払い方法はその際ご案内します。</div>
+
+  <div class="fx-btns no-print">
+    <button class="btn" onclick="window.print()">印刷</button>
+    <button class="btn" onclick="hideFax()">閉じる</button>
+  </div>
+</section>
+
+<script>
+/* ===========================
+   設定（ここを編集して使う）
+=========================== */
+const CONFIG = {
+  shopName: "下村あなご",
+  area: "明石市・藤江",
+  address: "兵庫県明石市藤江 ○○-○（下村あなご）",
+  email: "order@example.com",               // ← 受信用メールに変更
+  phone: "078-000-0000",                    // ← 店舗電話
+  fax:   "078-000-0001",                    // ← 店舗FAX
+  openHours: "受付 10:00–17:00（火曜定休）",
+  productTitle: "炭焼きあなご 試食セット",
+  setContents: [                            // セット内容（表示用）
+    { label: "タレ", qty: "1切" },
+    { label: "塩",  qty: "1切" },
+    { label: "薬味（山椒・わさび）", qty: "各少量" }
+  ],
+  tastes: ["タレ","塩","山椒あり","山椒なし","わさびあり","わさびなし"],
+  priceNote: "価格：無料（キャンペーン）/ 送料：クール便 実費",
+  fees: [
+    "クール便（60サイズ）関西圏の目安：¥1,100前後",
+    "時間帯指定：午前中 / 14-16時 / 16-18時 / 18-20時 など",
+    "お支払い方法：代金引換 or 事前振込（要相談）"
+  ]
+};
+
+/* ===========================
+   初期化
+=========================== */
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+document.addEventListener("DOMContentLoaded", () => {
+  // 年・店名
+  $("#year").textContent = new Date().getFullYear();
+  $("#shopName").textContent = CONFIG.shopName;
+
+  // ヘッダー下の各所
+  $("#setList").innerHTML = CONFIG.setContents.map(c => `<li><span>•</span> ${escapeHtml(c.label)}：${escapeHtml(c.qty)}</li>`).join("");
+  $("#priceLine").textContent = CONFIG.priceNote;
+
+  // 味のチェック群
+  const tc = $("#tasteChoices");
+  tc.innerHTML = CONFIG.tastes.map(t => `
+    <label class="choice"><input type="checkbox" name="taste" value="${escapeHtml(t)}"> ${escapeHtml(t)}</label>
+  `).join("");
+
+  // 料金リスト
+  $("#feeList").innerHTML = CONFIG.fees.map(f => `<li><span>•</span> ${escapeHtml(f)}</li>`).join("");
+
+  // 連絡先
+  $("#faxNumText").textContent = CONFIG.fax;
+  $("#telLink").textContent = CONFIG.phone;
+  $("#telLink").href = "tel:" + CONFIG.phone.replaceAll("-", "");
+  $("#telBtn").href = $("#telLink").href;
+  $("#hoursLine").textContent = CONFIG.openHours;
+  $("#hoursLine2").textContent = CONFIG.openHours;
+
+  $("#shopLine").textContent = `${CONFIG.shopName}（${CONFIG.area}）`;
+  $("#addrLine").textContent = CONFIG.address;
+  $("#mailLine").textContent = CONFIG.email;
+  $("#faxLine").textContent = CONFIG.fax;
+  $("#phoneLine").textContent = CONFIG.phone;
+
+  // 共有
+  $("#shareBtn").addEventListener("click", sharePage);
+
+  // メール作成
+  $("#emailBtn").addEventListener("click", makeEmail);
+
+  // FAX（印刷）
+  $("#faxBtn").addEventListener("click", printFaxFromForm);
+  $("#printFax").addEventListener("click", () => showFax({}));
+
+  // 電話
+  $("#callBtn").addEventListener("click", () => window.location.href = $("#telLink").href);
+  $("#telBtn").addEventListener("click", () => window.location.href = $("#telLink").href);
+
+  // FAX番号コピー
+  $("#copyFax").addEventListener("click", async () => {
+    try{ await navigator.clipboard.writeText(CONFIG.fax); alert("FAX番号をコピーしました。"); }catch(e){}
+  });
+
+  // スクロール演出
+  setupReveal();
+});
+
+/* ===========================
+   メール作成（mailto）
+=========================== */
+function makeEmail(){
+  if(!CONFIG.email || CONFIG.email.includes("example.com")){
+    alert("送信先メールアドレス（CONFIG.email）が未設定です。"); return;
+  }
+  const fd = new FormData($("#orderForm"));
+  const data = getOrderData(fd);
+
+  const subject = `【試食便注文】${CONFIG.shopName} ${data.name || ""} 様`;
+  const body = `下村あなご 様
+
+試食用あなご配送（メール注文）を希望します。下記内容でお願いします。
+
+■ ご依頼者
+お名前：${data.name}
+ふりがな：${data.kana}
+電話：${data.tel}
+メール：${data.email}
+
+■ お届け先
+郵便番号：${data.zip}
+住所：${data.addr}
+
+■ ご注文内容
+数量：${data.qty}
+味の希望：${data.tastes.join(" / ") || "指定なし"}
+到着希望日：${data.date || "指定なし"}
+
+■ 備考・アレルギー等
+${data.note || "特になし"}
+
+（本メールはサイトから自動作成されています）`;
+
+  const url = `mailto:${encodeURIComponent(CONFIG.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = url;
+}
+
+/* ===========================
+   FAX注文書（フォーム値を反映→印刷）
+=========================== */
+function printFaxFromForm(){
+  const fd = new FormData($("#orderForm"));
+  const d = getOrderData(fd);
+  showFax(d);
+}
+function showFax(d){
+  // 店舗情報
+  $("#fx_shop").textContent = `${CONFIG.shopName}（${CONFIG.area}）`;
+  $("#fx_fax").textContent  = CONFIG.fax;
+  $("#fx_tel").textContent  = CONFIG.phone;
+  $("#fx_mail").textContent = CONFIG.email;
+  $("#fx_date").textContent = toDateStr(new Date());
+
+  // お客様情報
+  $("#fx_name").textContent = d.name || "　　　　　　　　　　　　　";
+  $("#fx_kana").textContent = d.kana || "　　　　　　　　　　　　　";
+  $("#fx_user_tel").textContent  = d.tel || "　　　　　　　　　　　　　";
+  $("#fx_user_mail").textContent = d.email || "　　　　　　　　　　　　　";
+  $("#fx_zip").textContent  = d.zip || "　　　　　　";
+  $("#fx_addr").textContent = d.addr || "　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+  $("#fx_date_req").textContent = d.date || "　　　　　　";
+  $("#fx_qty").textContent  = d.qty || "　";
+  $("#fx_tastes").textContent = (d.tastes && d.tastes.length) ? d.tastes.join(" / ") : "指定なし";
+  $("#fx_note").textContent = d.note || "　";
+
+  $("#fax-sheet").classList.add("show");
+  // すぐ印刷ダイアログを出すなら↓を有効化
+  // window.print();
+}
+
+function hideFax(){
+  $("#fax-sheet").classList.remove("show");
+}
+
+/* ===========================
+   小ユーティリティ
+=========================== */
+function getOrderData(fd){
+  const tastes = fd.getAll("taste");
+  return {
+    name: (fd.get("name")||"").toString().trim(),
+    kana: (fd.get("kana")||"").toString().trim(),
+    zip:  (fd.get("zip")||"").toString().trim(),
+    tel:  (fd.get("tel")||"").toString().trim(),
+    email:(fd.get("email")||"").toString().trim(),
+    addr: (fd.get("addr")||"").toString().trim(),
+    qty:  (fd.get("qty")||"1").toString(),
+    date: (fd.get("date")||"").toString().trim(),
+    tastes,
+    note: (fd.get("note")||"").toString().trim()
+  };
+}
+function toDateStr(d){
+  const y=d.getFullYear(), m=("0"+(d.getMonth()+1)).slice(-2), da=("0"+d.getDate()).slice(-2);
+  return `${y}/${m}/${da}`;
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+async function sharePage(){
+  const shareData = { title: document.title, text: "下村あなご 試食用あなご配送（メール・FAX・電話で注文）", url: location.href };
+  if(navigator.share){ try{ await navigator.share(shareData); }catch(e){} }
+  else { try{ await navigator.clipboard.writeText(location.href); alert("ページURLをコピーしました。"); }catch(e){} }
+}
+/* スクロールでふわっと */
+function setupReveal(){
+  const io = new IntersectionObserver(ents=>{
+    ents.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+  },{threshold:.2});
+  $$(".reveal").forEach(el=>io.observe(el));
+}
+setupReveal();
+</script>
+</body>
+</html>
